@@ -17,14 +17,14 @@ This domain covers securing an AI system on AWS (identity, encryption, private n
   - In transit: prompts and responses moving over the network, protected by **TLS**.
   - Trap: an answer covering only one state is incomplete.
 
-| Scenario | Service or control |
-|---|---|
-| Find PII or other sensitive data in S3 before training | Amazon Macie |
-| Reach AI services from a VPC without crossing the public internet | AWS PrivateLink |
-| Filter unsafe output, block denied topics, redact PII in a GenAI app | Amazon Bedrock Guardrails |
-| Give an AI agent a managed identity and secure access to its tools | Amazon Bedrock AgentCore Identity |
-| Govern what an agent is allowed to do | Policy in AgentCore |
-| Document a model's training data, evaluation, and limits | Amazon SageMaker Model Cards |
+| Scenario                                                             | Service or control                |
+| -------------------------------------------------------------------- | --------------------------------- |
+| Find PII or other sensitive data in S3 before training               | Amazon Macie                      |
+| Reach AI services from a VPC without crossing the public internet    | AWS PrivateLink                   |
+| Filter unsafe output, block denied topics, redact PII in a GenAI app | Amazon Bedrock Guardrails         |
+| Give an AI agent a managed identity and secure access to its tools   | Amazon Bedrock AgentCore Identity |
+| Govern what an agent is allowed to do                                | Policy in AgentCore               |
+| Document a model's training data, evaluation, and limits             | Amazon SageMaker Model Cards      |
 
 - **Macie vs PrivateLink:** Macie protects the data before it's used; PrivateLink protects the connection while the system runs.
 - **General security still applies:** application security, threat detection, vulnerability management, infrastructure protection.
@@ -55,14 +55,14 @@ This domain covers securing an AI system on AWS (identity, encryption, private n
 - **Security vs governance:** security keeps the system safe; governance shows it is run according to policy and regulation, and can prove it.
 - **The chain to remember:** regulation or policy → control (a config rule, encryption setting, retention policy) → evidence (config history, API logs, compliance reports). Governance runs this chain continuously.
 
-| Service | Governance question it answers | Exam cue |
-|---|---|---|
-| AWS Config | Are resources configured as required, and have they stayed compliant over time? | "track configuration changes", "noncompliant resources" |
-| AWS CloudTrail | Who called which API, when, and from where? | "audit trail of API calls" |
-| Amazon Inspector | Do workloads (instances, container images) carry known software vulnerabilities or unintended exposure? | "scan for vulnerabilities" |
-| AWS Audit Manager | Can we collect evidence that we meet a framework (SOC 2, ISO 27001, PCI DSS, or custom)? | "automate audit evidence" |
-| AWS Artifact | Where do we download AWS's own compliance reports and review agreements? | "download AWS's SOC or ISO report" |
-| AWS Trusted Advisor | Where does the account drift from AWS best practices (security, cost, performance, fault tolerance)? | "best-practice recommendations" |
+| Service             | Governance question it answers                                                                          | Exam cue                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| AWS Config          | Are resources configured as required, and have they stayed compliant over time?                         | "track configuration changes", "noncompliant resources" |
+| AWS CloudTrail      | Who called which API, when, and from where?                                                             | "audit trail of API calls"                              |
+| Amazon Inspector    | Do workloads (instances, container images) carry known software vulnerabilities or unintended exposure? | "scan for vulnerabilities"                              |
+| AWS Audit Manager   | Can we collect evidence that we meet a framework (SOC 2, ISO 27001, PCI DSS, or custom)?                | "automate audit evidence"                               |
+| AWS Artifact        | Where do we download AWS's own compliance reports and review agreements?                                | "download AWS's SOC or ISO report"                      |
+| AWS Trusted Advisor | Where does the account drift from AWS best practices (security, cost, performance, fault tolerance)?    | "best-practice recommendations"                         |
 
 - **Confusable pairs:**
   - Config records **state**; CloudTrail records **actions**. Config says a bucket became noncompliant; CloudTrail says which call changed it.

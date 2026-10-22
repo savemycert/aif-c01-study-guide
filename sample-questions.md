@@ -8,34 +8,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of AI and ML*
 
-**Which statement correctly describes the relationship between artificial intelligence (AI), machine learning (ML), and deep learning?** Choose one.
+**A finance team's expense-approval tool applies a fixed set of hand-written if-then rules to each claim and never changes its behavior based on past data. How should this tool be classified?** Choose one.
 
-- **a.** Machine learning and AI are unrelated fields that only occasionally overlap.
-- **b.** Deep learning contains machine learning, which contains AI.
-- **c.** AI is a subset of machine learning, which is a subset of deep learning.
-- **d.** Deep learning is a subset of machine learning, and machine learning is a subset of AI.
+- **a.** It is deep learning but not machine learning.
+- **b.** It is neither AI nor machine learning.
+- **c.** It is machine learning but not AI.
+- **d.** It is AI but not machine learning.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: d**
 
-- **a** ❌ Machine learning is a part of AI, so they are nested rather than separate fields.
-- **b** ❌ This inverts the nesting; deep learning is the innermost, most specialized subset, not the container.
-- **c** ❌ This reverses the hierarchy; AI is the widest circle, not the narrowest.
-- **d** ✅ AI is the broadest field, ML is a subset that learns from data, and deep learning is a subset of ML that uses multi-layer neural networks.
+- **a** ❌ Deep learning is a subset of ML built on multi-layer neural networks, so nothing can be deep learning without being ML; the tool uses no neural network either.
+- **b** ❌ AI is the broadest field and includes rule-based systems that mimic human decision making, so a rules engine still counts as AI.
+- **c** ❌ Machine learning learns patterns from data; this tool only follows hand-written rules, so it is not ML.
+- **d** ✅ Rule-based systems sit inside the broad AI circle, but because the tool does not learn from data it falls outside ML.
 
-**The concept.** AI, ML, and deep learning form a nested hierarchy from broadest to most specialized.
+**The concept.** AI, ML, and deep learning nest from broadest to narrowest, and AI also includes systems that do not learn.
 
-**Why this is correct.** AI is any technique that makes a machine mimic human intelligence, ML is the subset that learns patterns from data, and deep learning is the subset of ML built on multi-layer neural networks, so option A orders them correctly. The other options reverse or break this nesting, which the exam treats as a clear error.
+**Why this is correct.** AI covers any technique that lets a machine mimic human intelligence, including hand-written rule engines. Machine learning is the subset that learns patterns from data, and deep learning is the subset of ML that uses multi-layer neural networks. A tool that only applies fixed rules is therefore AI but not ML. Calling it neither AI nor ML is the tempting mistake: it treats AI as if it meant only learning systems.
 
 **How to reason it out**
 
-1. Start with the widest term: AI covers all machine intelligence, including rule-based systems.
-2. Place ML inside AI as the data-learning subset, and deep learning inside ML as the neural-network subset.
-3. Confirm the order runs AI, then ML, then deep learning from outside to inside.
+1. Ask whether the system learns from data or only follows rules it was given.
+2. Recall that AI is the widest circle and includes rule-based systems.
+3. Place ML inside AI and deep learning inside ML, so a non-learning system can be AI without being ML.
 
-> **Exam tip:** AI contains ML, and ML contains deep learning.
+> **Exam tip:** AI contains ML, ML contains deep learning, and rule-based systems are AI without being ML.
 
 </details>
 
@@ -47,34 +47,35 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of AI and ML*
 
-**What best describes agentic AI?** Choose one.
+**A company builds two assistants on the same foundation model. The first answers each question it is given. The second breaks a request such as 'arrange a team offsite' into steps, calls a calendar API and a booking API, remembers earlier results, and checks each outcome before continuing. Which term best describes the second assistant?** Choose one.
 
-- **a.** A rule-based system that follows fixed hand-written logic with no learning.
-- **b.** A statistical method that only predicts a single continuous number.
-- **c.** A generative AI system that can plan and take multi-step actions using memory and tools to reach a goal.
-- **d.** A data-labeling process used to prepare examples for supervised learning.
+- **a.** A reinforcement learning system
+- **b.** A retrieval-augmented generation system
+- **c.** An agentic AI system
+- **d.** A multimodal generative AI system
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ That describes classic rule-based AI, which does not plan or learn the way an agentic system does.
-- **b** ❌ Predicting a continuous number is regression, a specific ML technique, not agentic AI.
-- **c** ✅ Agentic AI uses a generative model as a reasoning engine and adds memory and tool use so it can act, not just respond.
-- **d** ❌ Labeling data is a preparation step for supervised learning, unrelated to autonomous multi-step action.
+- **a** ❌ Reinforcement learning is a way of training a model from rewards in an environment; the assistant here is not being trained, it is planning and acting at run time.
+- **b** ❌ RAG retrieves documents to ground a single answer; it does not plan steps or take actions through external APIs.
+- **c** ✅ It uses a generative model as its reasoning engine and adds planning, memory, and tool calls to take multi-step actions toward a goal, which is what defines agentic AI.
+- **d** ❌ Multimodal means a model handles more than one input or output type, such as text and images; it says nothing about planning or calling tools.
 
-**The concept.** Agentic AI extends generative AI so a system can plan and carry out multi-step tasks with tools.
+**The concept.** Agentic AI is generative AI that plans, keeps memory, and uses tools to act toward a goal over multiple steps.
 
-**Why this is correct.** Agentic AI is best understood as generative AI that acts: it reasons with a generative model, remembers context, and calls tools to complete a goal, which matches option A. Rule-based logic, regression, and data labeling are different concepts the distractors use as look-alikes.
+**Why this is correct.** Both assistants use the same foundation model, so what separates the second one is behavior: it decomposes a goal, calls external tools, carries results forward, and checks progress. That plan-act-observe loop is agentic AI. Reinforcement learning is tempting because the assistant 'checks outcomes', but RL describes how a model is trained, not how a deployed assistant acts. RAG adds retrieved knowledge to one response and multimodal describes input/output types, neither of which involves taking actions.
 
 **How to reason it out**
 
-1. Recognize that agentic AI is built on top of generative AI.
-2. Note the added ingredients: memory, tool use, and multi-step planning toward a goal.
-3. Distinguish it from a system that merely answers one prompt.
+1. Note that the underlying model is the same, so the difference is in how the system behaves.
+2. Spot the signals: multi-step planning, tool calls, memory, and checking results.
+3. Match a generative model that plans and acts with tools to agentic AI.
+4. Rule out terms that describe training methods, grounding, or data types.
 
-> **Exam tip:** Agentic AI is generative AI that plans and takes action using tools.
+> **Exam tip:** GenAI answers; agentic AI plans and acts with tools toward a goal.
 
 </details>
 
@@ -86,34 +87,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of AI and ML*
 
-**A company needs software to calculate sales tax, a task that has one exact correct answer defined by a fixed rule. Why is machine learning generally NOT the right tool here?** Choose one.
+**A finance team must add sales tax to every invoice. Each amount is fully determined by published rates and rules, and auditors accept no deviation from them. Why is a machine learning model a poor choice for this calculation?** Choose one.
 
-- **a.** Machine learning is always more expensive than any alternative.
-- **b.** Machine learning cannot process numeric data.
-- **c.** Machine learning can only be used for image tasks.
-- **d.** Machine learning produces probabilistic predictions, not the guaranteed exact answer this task requires.
+- **a.** Invoice data is tabular, and ML techniques are suited mainly to images, audio and text.
+- **b.** Tax amounts are numeric, so the task would need clustering, which returns no amounts.
+- **c.** The task would need a foundation model, and those are too costly to run on every invoice.
+- **d.** A model outputs a probable value learned from past examples, not a guaranteed result.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: d**
 
-- **a** ❌ Cost varies by case; the decisive issue here is the need for an exact deterministic answer, not cost alone.
-- **b** ❌ Machine learning routinely handles numeric data; that is not the reason it is unsuitable here.
-- **c** ❌ Machine learning applies to many data types, so this is simply false.
-- **d** ✅ Tax calculation has one deterministic correct result, so a predictive model that is only usually right is inappropriate.
+- **a** ❌ Tabular data is one of the most common inputs to traditional ML (regression, classification), so data type is not the problem.
+- **b** ❌ Predicting a number would be regression, not clustering; but the real point is that no prediction is wanted when a rule gives the exact answer.
+- **c** ❌ Nothing about tax calculation calls for a foundation model; the issue is that any model, small or large, only predicts.
+- **d** ✅ Correct. ML generalises from examples and returns its best estimate; when the right amount is fixed by rules and must never deviate, a deterministic calculation is the right tool.
 
-**The concept.** AI/ML is the wrong tool when a task needs a guaranteed exact answer rather than a prediction.
+**The concept.** AI/ML gives probabilistic predictions, so it is the wrong tool when a specific, exact outcome is required.
 
-**Why this is correct.** Because sales tax has one exact answer defined by a rule, a probabilistic model adds needless uncertainty, making option A correct. The other options state falsehoods about ML or overgeneralize about cost, so they miss the real reason.
+**Why this is correct.** Sales tax is defined completely by published rates and rules, so conventional code computes the one correct amount every time. A model would only approximate that rule from examples and could be wrong on some invoices, which the auditors forbid. The distractors blame the data type, cost of foundation models, or the wrong technique, but those are not why ML fails here.
 
 **How to reason it out**
 
-1. Check whether the task needs one exact, rule-defined answer.
-2. Recognize that ML gives probabilistic predictions, not guarantees.
-3. Conclude that deterministic rules, not ML, fit exact-answer tasks.
+1. Ask whether the output is fully defined by known rules.
+2. Ask whether any deviation from the exact result is acceptable.
+3. If the rule exists and no deviation is allowed, use deterministic code, not a predictive model.
 
-> **Exam tip:** Use conventional rules, not ML, when an exact guaranteed answer is required.
+> **Exam tip:** When a rule already defines the one correct answer, write the rule; ML only predicts.
 
 </details>
 
@@ -125,11 +126,11 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of AI and ML*
 
-**A data science team is planning an AI/ML project and wants to follow the standard development lifecycle. Which sequence lists the pipeline stages in the correct order?** Choose one.
+**A data science team is planning its first machine learning project and wants to follow the standard development lifecycle. Which sequence lists the pipeline stages in the correct order?** Choose one.
 
-- **a.** Data preparation, data collection, deployment, model training, monitoring, evaluation
-- **b.** Deployment, monitoring, model training, data collection, data preparation, evaluation
-- **c.** Model training, data collection, data preparation, deployment, evaluation, monitoring
+- **a.** Data collection, model training, data preparation, deployment, evaluation and tuning, monitoring
+- **b.** Data preparation, data collection, model training, deployment, evaluation and tuning, monitoring
+- **c.** Data preparation, data collection, model training, evaluation and tuning, monitoring, deployment
 - **d.** Data collection, data preparation, model training, evaluation and tuning, deployment, monitoring
 
 <details>
@@ -137,22 +138,23 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **Answer: d**
 
-- **a** ❌ Preparation cannot precede collection, and a model must be trained and evaluated before it is deployed, not after.
-- **b** ❌ Deployment is near the end of the lifecycle; a model must exist before it can be deployed, so this order is reversed.
-- **c** ❌ You cannot train a model before collecting and preparing the data it learns from, so training cannot come first.
-- **d** ✅ This is the standard order: raw data is gathered, cleaned and shaped, used to train a model, tested and tuned, deployed, then watched in production.
+- **a** ❌ Training learns from prepared data, so preparation must come first; and evaluation belongs before deployment so a weak model is caught before users see it.
+- **b** ❌ Two dependencies break: data must be gathered before it can be cleaned and shaped, and a model is evaluated and tuned before it serves live traffic, not after.
+- **c** ❌ Preparation cannot precede collection, and monitoring watches a model that is already live, so it cannot come before deployment.
+- **d** ✅ Each stage consumes the output of the one before: gather data, prepare it, train, test and tune, deploy, then watch the live model.
 
-**The concept.** The AI/ML pipeline runs through ordered stages because each stage consumes the output of the one before it.
+**The concept.** The AI/ML pipeline runs through ordered stages because each stage consumes the output of the one before it, and monitoring loops back into retraining.
 
-**Why this is correct.** The correct flow is data collection to data preparation to model training to evaluation and tuning to deployment to monitoring (and then retraining). The other orders place training or deployment before the data work that makes them possible, which is impossible in practice.
+**Why this is correct.** The standard flow is collect, prepare, train, evaluate and tune, deploy, monitor (then retrain). Each wrong sequence breaks two dependencies: preparing data that has not been collected, training before the data is prepared, deploying before evaluation, or monitoring before anything is live. Check each stage against the one it depends on rather than looking for the most familiar-looking list.
 
 **How to reason it out**
 
-1. Recall that a model can only learn from data that has already been collected and prepared.
-2. Confirm that evaluation and tuning happen before a model is trusted enough to deploy.
-3. Place monitoring last, because it observes a model that is already running.
+1. Anchor the start: data must be collected before it can be prepared.
+2. Place training after preparation, because the model learns from the prepared data.
+3. Put evaluation and tuning before deployment, since a model is tested before it serves live traffic.
+4. Finish with monitoring, which watches the deployed model and triggers retraining.
 
-> **Exam tip:** Memorize the pipeline as a single ordered story: collect, prepare, train, evaluate, deploy, monitor, retrain.
+> **Exam tip:** Collect, prepare, train, evaluate, deploy, monitor, then retrain: test before you ship, watch after you ship.
 
 </details>
 
@@ -164,34 +166,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of GenAI*
 
-**In generative AI, what is a token?** Choose one.
+**A developer reads that a model accepts up to 200,000 tokens in one request. In generative AI, what is a token?** Choose one.
 
-- **a.** A large document split into smaller pieces before it is sent to a model.
-- **b.** A numerical representation of the meaning of a piece of content.
-- **c.** A small unit of text, such as a word or part of a word, that a language model reads and generates.
-- **d.** A security credential used to authenticate calls to a model service.
+- **a.** A section of a long document that is split off and stored for later retrieval.
+- **b.** A signed credential that an application sends to authenticate each call to a model API.
+- **c.** A small unit of text, such as a word or part of a word, that a model processes.
+- **d.** A list of numbers that represents the meaning of a sentence or a whole document.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ Splitting a large document into pieces is chunking, not a token.
-- **b** ❌ That describes an embedding, not a token.
-- **c** ✅ This is the definition of a token; models process text as sequences of these small units.
-- **d** ❌ An access or API token is a security concept, not the text unit used in generative AI.
+- **a** ❌ A section of a split document is a chunk. Chunks are far larger than tokens and are created by the application, not the model.
+- **b** ❌ An API or access token is a security credential. It shares the word but is not the unit of text a model works with.
+- **c** ✅ Correct. Language models break text into tokens (words, word pieces, punctuation) and both read and generate sequences of them.
+- **d** ❌ This describes an embedding (expressed as a vector), not a token.
 
-**The concept.** A token is the small unit of text, often a word or part of a word, that a language model reads and produces.
+**The concept.** A token is the small unit of text, often a word, part of a word or a punctuation mark, that a language model reads and generates.
 
-**Why this is correct.** Language models do not process letters or whole documents directly; they process sequences of tokens, so option A is correct. An embedding is a numerical representation of meaning, an access token is a security credential, and splitting a document is chunking, which is why the other options are wrong.
+**Why this is correct.** Models do not read whole documents or single letters; they read and produce sequences of tokens, and limits such as the context window are counted in tokens. A list of numbers representing meaning is an embedding, a signed credential is an API access token (a security term that only shares the name), and a section split from a long document is a chunk.
 
 **How to reason it out**
 
-1. Recall that models work on sequences of small text units.
-2. Match the definition of that unit to the term token.
-3. Rule out embedding, credential, and chunking as different concepts.
+1. Notice that the request limit is expressed in tokens, so a token is a unit of text the model processes.
+2. Recall that a token is roughly a word or word piece, about four characters of English.
+3. Separate it from embeddings (meaning as numbers), chunks (document sections) and API credentials.
 
-> **Exam tip:** A token is the small unit of text a model reads and generates.
+> **Exam tip:** A token is the small unit of text a model reads and generates; context windows and bills are counted in tokens.
 
 </details>
 
@@ -207,8 +209,8 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 - **a.** Chunking
 - **b.** Fine-tuning
-- **c.** Tokenizing
-- **d.** Embedding
+- **c.** Embedding
+- **d.** Tokenizing
 
 <details>
 <summary>Show answer and explanation</summary>
@@ -217,20 +219,20 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 - **a** ✅ Chunking splits a large document into smaller, manageable pieces for processing or retrieval.
 - **b** ❌ Fine-tuning further trains a model on task-specific data; it does not divide a document.
-- **c** ❌ Tokenizing breaks text into the tiny units a model reads, not a document into paragraph-sized sections.
-- **d** ❌ Embedding turns content into numbers that capture meaning; it does not split a document into sections.
+- **c** ❌ Embedding turns content into numbers that capture meaning; it does not split a document into sections.
+- **d** ❌ Tokenizing breaks text into the tiny units a model reads, not a document into paragraph-sized sections.
 
-**The concept.** Chunking means dividing a large document into smaller pieces so an application can manage, store, and retrieve it.
+**The concept.** Chunking means dividing a large document into smaller pieces so an application can store, search and retrieve the relevant parts.
 
-**Why this is correct.** A 200-page manual cannot fit in one context window, so splitting it into paragraph-sized sections is chunking, making option A correct. Tokenizing produces tiny model-level units, fine-tuning is a training step, and embedding converts content to numbers, so those distractors describe different operations.
+**Why this is correct.** A 200-page manual does not fit in one context window, so the application splits it into paragraph-sized sections and later pulls only the relevant ones into a prompt. That is chunking. Tokenizing also splits text, but into tiny word-level units that the model reads; fine-tuning further trains a model; and embedding converts each piece into numbers that capture its meaning, which usually happens after chunking.
 
 **How to reason it out**
 
-1. Notice the action: a large document is broken into smaller sections.
-2. Match that action to chunking.
-3. Separate it from tokenizing, which operates at the level of small text units.
+1. Notice what is being split: a whole document into sections of a few paragraphs.
+2. Match document-level splitting for retrieval to chunking.
+3. Separate it from tokenizing (word-level units), embedding (numbers for meaning) and fine-tuning (training).
 
-> **Exam tip:** Chunking splits a large document into smaller pieces an application can handle.
+> **Exam tip:** Chunking splits a large document into sections an application can handle; tokenizing splits text into the units a model reads.
 
 </details>
 
@@ -242,34 +244,35 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of GenAI*
 
-**A single foundation model is used to summarize documents, draft emails, and answer customer questions without building a separate system for each task. Which advantage of generative AI does this illustrate?** Choose one.
+**A company uses one foundation model to summarize contracts, draft marketing emails, and answer employee questions. Each new job needs only a different prompt rather than a separate system. Which advantage of generative AI does this show?** Choose one.
 
 - **a.** Adaptability
-- **b.** Interpretability
-- **c.** Nondeterminism
-- **d.** Latency
+- **b.** Responsiveness
+- **c.** Conversational capability
+- **d.** Accuracy
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: a**
 
-- **a** ✅ Adaptability means one model can handle many different tasks just by changing the prompt.
-- **b** ❌ Interpretability concerns explaining a model's output; it is not about covering many tasks.
-- **c** ❌ Nondeterminism is a limitation about varying outputs, not an advantage about handling many tasks.
-- **d** ❌ Latency is a performance factor, not the advantage of one model covering many tasks.
+- **a** ✅ Correct. One model covering summarizing, drafting and answering, switched by the prompt alone, is adaptability.
+- **b** ❌ Responsiveness is about how quickly the model returns output, not about one model covering many different jobs.
+- **c** ❌ Conversational capability is natural back-and-forth dialogue; the scenario is about many task types, not dialogue.
+- **d** ❌ Accuracy is a business metric for how often output is correct; it says nothing about reusing one model across tasks.
 
-**The concept.** Adaptability is the advantage that one foundation model can handle many tasks by changing the prompt.
+**The concept.** Adaptability is the GenAI advantage that one foundation model can perform many different tasks when given a different prompt.
 
-**Why this is correct.** Covering summarizing, drafting, and answering with one model is adaptability, so option A is correct. Nondeterminism and interpretability are limitations, and latency is a selection factor, so none describe this strength.
+**Why this is correct.** The deciding detail is that each new job needs only a new prompt, not a new system. That is adaptability: a foundation model learned broad patterns, so it can be pointed at summarizing, drafting or answering without task-specific training. Responsiveness and conversational capability are real advantages but describe speed and dialogue, and accuracy is a metric rather than an advantage.
 
 **How to reason it out**
 
-1. Note that one model covers several different tasks.
-2. Match many tasks from one model to adaptability.
-3. Rule out the limitation and performance terms.
+1. Notice that several unrelated tasks run on the same model.
+2. Notice that switching tasks only changes the prompt.
+3. Match one model, many tasks, to adaptability.
+4. Check the other advantages: speed is responsiveness, dialogue is conversational capability.
 
-> **Exam tip:** Adaptability means one model handles many tasks by changing the prompt.
+> **Exam tip:** One model, many tasks, just a new prompt: that is adaptability.
 
 </details>
 
@@ -281,34 +284,35 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Fundamentals of GenAI*
 
-**A development team wants to access foundation models from several providers through a single managed API, without running or managing any servers. Which AWS service best fits this need?** Choose one.
+**A development team wants to call foundation models from several providers through a single API. It does not want to choose instance types, deploy model endpoints, or manage any servers. Which AWS service best fits this need?** Choose one.
 
-- **a.** Amazon EC2
-- **b.** Amazon Q Developer
+- **a.** Amazon SageMaker AI
+- **b.** Amazon SageMaker JumpStart
 - **c.** Amazon Bedrock
-- **d.** Amazon SageMaker AI
+- **d.** Amazon Bedrock AgentCore
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ EC2 provides raw virtual servers you must manage yourself, which is the opposite of a serverless managed foundation-model service.
-- **b** ❌ Amazon Q Developer is an AI assistant for software teams, not a service for calling foundation models from application code.
-- **c** ✅ Amazon Bedrock is a fully managed, serverless service that provides access to foundation models from multiple providers through one API.
-- **d** ❌ SageMaker AI is for building, training, and hosting your own models with full control, not for calling ready-made models through one managed API.
+- **a** ❌ SageMaker AI can host foundation models, but you choose instance types and manage the endpoints yourself, which the team wants to avoid.
+- **b** ❌ JumpStart offers pre-trained models, but you deploy each one to a SageMaker endpoint on instances you select, which is the work the team wants to avoid.
+- **c** ✅ Bedrock is fully managed and serverless and serves foundation models from Amazon and other providers through one API, with no endpoints or instances to manage.
+- **d** ❌ AgentCore provides managed services to deploy and operate AI agents; it is not the API that serves foundation models from multiple providers.
 
 **The concept.** Amazon Bedrock is the managed, serverless path to foundation models on AWS.
 
-**Why this is correct.** Bedrock gives access to models from Amazon and other leading AI companies through a single API with no servers to manage, matching the scenario exactly. SageMaker AI is for building your own models, EC2 is unmanaged infrastructure, and Amazon Q is an assistant rather than an API to call models.
+**Why this is correct.** The deciding requirements are several providers, one API and nothing to deploy or size. Bedrock meets all three: AWS runs the model infrastructure and you call models from Amazon, Anthropic, Meta, Mistral AI and others through the same API. SageMaker AI and JumpStart can also give access to foundation models, but both deploy the model to an endpoint whose instances you choose and run. AgentCore runs agents rather than serving models.
 
 **How to reason it out**
 
-1. Notice the keywords: multiple providers, single managed API, no servers to manage.
-2. Map serverless managed access to foundation models to Amazon Bedrock.
-3. Reject services that require managing infrastructure or that are assistants.
+1. List the requirements: multiple providers, one API, no endpoints or servers.
+2. Rule out options that deploy models to endpoints you size and run (SageMaker AI, JumpStart).
+3. Rule out the agent runtime, which is not a model-access API.
+4. Choose the serverless, multi-provider service: Amazon Bedrock.
 
-> **Exam tip:** Managed, serverless access to foundation models through one API means Amazon Bedrock.
+> **Exam tip:** Call many providers' models with nothing to deploy: Amazon Bedrock. Deploy and host a model yourself: SageMaker AI or JumpStart.
 
 </details>
 
@@ -322,32 +326,32 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **Which statement best describes an embedding in generative AI?** Choose one.
 
-- **a.** The maximum amount of text a model can consider at once.
-- **b.** A numerical representation of content, produced so that items with similar meaning have similar numbers.
-- **c.** A step that trains a foundation model on a broad dataset.
-- **d.** A small unit of text that a model reads one at a time.
+- **a.** A ranked list of the documents that a keyword search index returns for a user's query.
+- **b.** A numerical representation of content in which similar meanings get similar values.
+- **c.** The small units of text that a language model reads and writes one at a time.
+- **d.** The maximum number of tokens that a model can consider within a single request.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ That describes the context window, not an embedding.
-- **b** ✅ This is exactly what an embedding is: meaning encoded as numbers, with similar meanings mapping to similar values.
-- **c** ❌ That describes pre-training, which is unrelated to representing meaning as numbers.
-- **d** ❌ That is a token, not an embedding.
+- **a** ❌ Keyword search results are matched on words, not meaning, and are not an embedding.
+- **b** ✅ Correct. An embedding encodes the meaning of a word, sentence or document as numbers, so similar meanings land close together.
+- **c** ❌ Those are tokens. An embedding is produced from content, it is not the text units themselves.
+- **d** ❌ That is the context window, a size limit, not a representation of meaning.
 
-**The concept.** An embedding is a numerical representation of a piece of content, created so similar meanings produce similar numbers.
+**The concept.** An embedding is a numerical representation of a piece of content, produced by a model so that content with similar meaning gets similar numbers.
 
-**Why this is correct.** Embeddings let applications compare meaning by comparing numbers, so option A is correct. A token is a text unit, the context window is a size limit, and pre-training is a training stage, so none of the other options describe an embedding.
+**Why this is correct.** Embeddings let applications compare meaning by comparing numbers, which is what powers semantic search and recommendations. Tokens are the text units a model processes, the context window is the token limit of a request, and a ranked keyword-search result list is matched on words rather than meaning.
 
 **How to reason it out**
 
-1. Identify the key phrase: representing meaning as numbers.
-2. Match it to the term embedding.
-3. Eliminate token, context window, and pre-training as different concepts.
+1. Look for the description that turns meaning into numbers.
+2. Recall that similar meanings produce similar embeddings, expressed as vectors.
+3. Eliminate tokens, the context window and keyword search results as different concepts.
 
-> **Exam tip:** An embedding encodes meaning as numbers so similar meanings map to similar values.
+> **Exam tip:** An embedding encodes meaning as numbers, so similar meanings map to similar values.
 
 </details>
 
@@ -359,34 +363,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Applications of Foundation Models*
 
-**What does Retrieval Augmented Generation (RAG) do?** Choose one.
+**A team reads that Retrieval Augmented Generation (RAG) could improve its chatbot's answers. What does RAG do when the foundation model receives a question?** Choose one.
 
-- **a.** Retrieves relevant information from an external knowledge source and adds it to the prompt so the model answers from current or private data.
-- **b.** Retrains the foundation model on your private documents so the knowledge becomes part of the model's weights.
-- **c.** Increases the temperature parameter so the model generates more varied responses.
-- **d.** Compresses a large model into a smaller one that runs faster and costs less.
+- **a.** Searches a knowledge source for relevant passages and adds them to the prompt before the model responds.
+- **b.** Builds a smaller copy of the model that runs faster and costs less to serve for each request.
+- **c.** Changes the sampling settings so the model chooses words more freely and gives more varied answers.
+- **d.** Further trains the model on your documents so their content is stored in the model's weights.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: a**
 
-- **a** ✅ This is the definition of RAG: it grounds the model's answer in retrieved passages added to the prompt, without changing the model.
-- **b** ❌ Retraining on your data describes fine-tuning or continuous pre-training, not RAG, which adds no training.
-- **c** ❌ Adjusting temperature controls randomness of output; it has nothing to do with retrieving external knowledge.
-- **d** ❌ Creating a smaller model from a larger one is model distillation, not RAG.
+- **a** ✅ This is RAG: relevant passages are retrieved at query time and passed to the model as context, so the model itself is unchanged.
+- **b** ❌ Producing a smaller model that imitates a larger one is model distillation, which reduces inference cost but adds no new knowledge.
+- **c** ❌ Sampling settings such as temperature control randomness; they do not bring any outside information into the answer.
+- **d** ❌ Training the model on your documents is fine-tuning or continuous pre-training. RAG involves no training step.
 
-**The concept.** RAG grounds a foundation model's answer in information retrieved from an external source at query time.
+**The concept.** Retrieval Augmented Generation (RAG) retrieves relevant information from an external source at query time and adds it to the prompt.
 
-**Why this is correct.** RAG searches a knowledge source for relevant passages and inserts them into the prompt as context, so the model answers from current or proprietary data instead of only its training. Option A captures this. The distractors describe fine-tuning (B), distillation (C), and an inference parameter (D), none of which retrieve external data.
+**Why this is correct.** RAG works in front of the model: the question is used to search a knowledge source, the most relevant passages are inserted into the prompt, and the model answers from them. Nothing about the model changes. Training the model on documents is fine-tuning, building a smaller imitation model is distillation, and changing sampling settings is an inference parameter, so none of those retrieve anything.
 
 **How to reason it out**
 
-1. Recall that RAG adds retrieved context to the prompt rather than changing the model.
-2. Match the phrase 'answer from current or private data' to RAG.
-3. Eliminate options that describe training or unrelated settings.
+1. Recall that 'retrieval' happens at question time, not training time.
+2. Recognise that the retrieved passages travel to the model inside the prompt.
+3. Rule out descriptions of fine-tuning, distillation and temperature.
 
-> **Exam tip:** RAG retrieves relevant information and adds it to the prompt so the model answers from current or private data without retraining.
+> **Exam tip:** RAG = retrieve relevant passages, add them to the prompt, generate; the model's weights never change.
 
 </details>
 
@@ -398,10 +402,10 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Applications of Foundation Models*
 
-**Which AWS service is the managed offering for building a Retrieval Augmented Generation (RAG) solution?** Choose one.
+**A developer wants a foundation model in Amazon Bedrock to give answers grounded in company data, without writing code for chunking, embedding and retrieval. Which Amazon Bedrock capability provides this?** Choose one.
 
-- **a.** Amazon Comprehend
-- **b.** Amazon Polly
+- **a.** Amazon Bedrock Model Evaluation
+- **b.** Amazon Bedrock Guardrails
 - **c.** Amazon Bedrock Prompt Management
 - **d.** Amazon Bedrock Knowledge Bases
 
@@ -410,22 +414,22 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **Answer: d**
 
-- **a** ❌ Amazon Comprehend performs natural-language analysis such as sentiment and entity detection, not managed RAG.
-- **b** ❌ Amazon Polly converts text to speech and is unrelated to RAG.
-- **c** ❌ Prompt Management stores and versions prompts; it does not retrieve external documents for grounding.
-- **d** ✅ Amazon Bedrock Knowledge Bases is the managed RAG service; it handles chunking, embedding, storage, and retrieval for you.
+- **a** ❌ Model Evaluation compares and scores model outputs; it does not connect a model to a data source.
+- **b** ❌ Guardrails filters inputs and outputs and can check whether a response is grounded in supplied context, but it does not retrieve that context from company data.
+- **c** ❌ Prompt Management stores and versions prompts. It does not ingest data or retrieve passages for the model.
+- **d** ✅ Knowledge Bases is the managed RAG capability: it chunks and embeds a data source, stores the vectors, retrieves relevant passages and passes them to the model.
 
-**The concept.** Amazon Bedrock Knowledge Bases provides RAG as a managed service on AWS.
+**The concept.** Amazon Bedrock Knowledge Bases is the managed way to build RAG on AWS.
 
-**Why this is correct.** You point Amazon Bedrock Knowledge Bases at your documents and it handles chunking, creating embeddings, storing them, retrieving relevant pieces at query time, and passing them to the model, so option A is correct. Prompt Management (B) versions prompts, Polly (C) is text-to-speech, and Comprehend (D) does language analysis, none of which is managed RAG.
+**Why this is correct.** The need is RAG without building the pipeline yourself. Knowledge Bases handles ingestion, chunking, embedding, vector storage and retrieval, then supplies the retrieved passages to the model. Guardrails is the tempting near-miss because of the word 'grounded', but it checks or filters responses rather than fetching data; Prompt Management and Model Evaluation manage prompts and measure output quality.
 
 **How to reason it out**
 
-1. Identify the requirement as a managed RAG pipeline.
-2. Recall that Amazon Bedrock Knowledge Bases fills that role on AWS.
-3. Rule out services that do prompts, speech, or text analysis.
+1. Identify the need: answers from company data with no custom retrieval code.
+2. Map 'managed RAG' to Amazon Bedrock Knowledge Bases.
+3. Separate retrieval (Knowledge Bases) from safety checks (Guardrails) and prompt or evaluation tooling.
 
-> **Exam tip:** Amazon Bedrock Knowledge Bases is the managed RAG service on AWS.
+> **Exam tip:** Managed RAG in Amazon Bedrock = Knowledge Bases; Guardrails checks answers, it does not fetch the data.
 
 </details>
 
@@ -437,7 +441,7 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Applications of Foundation Models*
 
-**A prompt gives the model only an instruction and the input, with no examples, and relies on the model's built-in knowledge. Which technique is this?** Choose one.
+**A developer sends a model the line "Classify this review as positive or negative," followed by the review text. The request contains no sample reviews with labels. Which prompt engineering technique is this?** Choose one.
 
 - **a.** Single-shot prompting
 - **b.** Few-shot prompting
@@ -449,22 +453,22 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **Answer: c**
 
-- **a** ❌ Single-shot prompting includes exactly one example, not zero.
-- **b** ❌ Few-shot prompting includes several examples, so it is not the no-example case.
-- **c** ✅ Zero-shot prompting provides an instruction with no examples and relies on the model's existing knowledge.
-- **d** ❌ Chain-of-thought asks the model to reason step by step; it is defined by reasoning, not by having zero examples.
+- **a** ❌ Single-shot prompting includes exactly one labeled sample; this request includes zero.
+- **b** ❌ Few-shot prompting places several labeled samples before the task; this request has none.
+- **c** ✅ Correct. An instruction plus the input, with no demonstrations, relies on the model's existing knowledge: that is zero-shot prompting.
+- **d** ❌ Chain-of-thought asks the model to reason step by step; nothing in the request asks for reasoning.
 
-**The concept.** Techniques differ by how many examples the prompt contains; zero examples is zero-shot.
+**The concept.** Zero-shot, single-shot and few-shot prompting differ by how many examples the prompt contains; zero-shot contains none.
 
-**Why this is correct.** An instruction with no examples is zero-shot prompting, so A is correct. Few-shot (B) uses several examples, single-shot (C) uses one, and chain-of-thought (D) is about step-by-step reasoning.
+**Why this is correct.** The deciding detail is that the request holds an instruction and the review but no labeled samples. With no demonstrations, the model must rely on what it already learned, which defines zero-shot prompting. Single-shot and few-shot are tempting because the task is classification, a common few-shot use, but they require one or several samples in the prompt. Chain-of-thought is defined by asking for reasoning, which this request does not do.
 
 **How to reason it out**
 
-1. Count the examples in the described prompt: none.
-2. Map zero examples to zero-shot prompting.
-3. Eliminate the example-based and reasoning techniques.
+1. Count the labeled samples in the request: none.
+2. Map zero samples to zero-shot prompting.
+3. Check that the request does not ask for step-by-step reasoning, ruling out chain-of-thought.
 
-> **Exam tip:** Zero-shot prompting gives an instruction with no examples.
+> **Exam tip:** No examples in the prompt, only the instruction and input: zero-shot prompting.
 
 </details>
 
@@ -476,34 +480,35 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Applications of Foundation Models*
 
-**Which training element builds a foundation model's broad, general knowledge from scratch on massive datasets and is the most expensive and time-consuming step?** Choose one.
+**Which element of foundation model training builds the model's broad, general knowledge from scratch on massive datasets and is usually the most expensive and time-consuming step?** Choose one.
 
-- **a.** Distillation
+- **a.** Continued pre-training
 - **b.** Pre-training
-- **c.** Prompt engineering
-- **d.** Fine-tuning
+- **c.** Fine-tuning
+- **d.** Distillation
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ Distillation transfers knowledge from a large model into a smaller one; it does not create broad knowledge from scratch.
-- **b** ✅ Pre-training teaches the model language and general knowledge from the ground up on huge datasets, which makes it the most costly and time-consuming step.
-- **c** ❌ Prompt engineering only changes the wording of a request and does not train the model at all.
-- **d** ❌ Fine-tuning adapts an already pre-trained model to a specific task; it does not build general knowledge from scratch and costs far less.
+- **a** ❌ Continued pre-training also uses unlabeled data, but it extends an existing pre-trained model with more domain text rather than starting from scratch.
+- **b** ✅ Correct. Pre-training starts from randomly initialized weights and learns language and general knowledge from huge unlabeled datasets, which makes it the costliest and slowest step.
+- **c** ❌ Fine-tuning starts from a model that is already pre-trained and adapts it with a much smaller labeled dataset; it does not build general knowledge from scratch.
+- **d** ❌ Distillation trains a smaller student model to imitate a larger teacher that already exists; the broad knowledge came from the teacher, not from distillation.
 
-**The concept.** The four training elements sit on a cost-and-effort spectrum, with pre-training at the top.
+**The concept.** The four training elements differ in their starting point and cost; only pre-training starts from nothing.
 
-**Why this is correct.** Pre-training builds general capability from nothing on enormous datasets, so it is the slowest and most expensive element. Fine-tuning and distillation both start from an existing pre-trained model, and prompt engineering does no training, so none of them match 'broad knowledge from scratch.'
+**Why this is correct.** The deciding words are 'from scratch'. Pre-training is the only element that begins without a capable model and learns general knowledge from massive unlabeled data, so it needs the most compute and time. Continued pre-training is the tempting near-twin because it also trains on unlabeled text, but it extends a model that was already pre-trained. Fine-tuning and distillation both start from an existing model as well.
 
 **How to reason it out**
 
-1. Match the phrase 'broad knowledge from scratch' to a training element.
-2. Recall that pre-training starts from nothing on massive data and is the costliest step.
-3. Eliminate options that reuse an existing model or do no training.
+1. Find the deciding phrase: broad knowledge built from scratch.
+2. Ask which element starts without an existing capable model.
+3. Separate pre-training from continued pre-training, which extends an existing model.
+4. Pre-training is the most expensive element of all.
 
-> **Exam tip:** 'Build broad knowledge from the ground up' on massive data signals pre-training, the most expensive step.
+> **Exam tip:** From scratch on massive data = pre-training; extending an existing model with more unlabeled text = continued pre-training.
 
 </details>
 
@@ -518,8 +523,8 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 **Which metric is the standard choice for evaluating the quality of text summarization?** Choose one.
 
 - **a.** ROUGE
-- **b.** Task completion rate
-- **c.** BLEU
+- **b.** BLEU
+- **c.** Task completion rate
 - **d.** Cost per interaction
 
 <details>
@@ -528,8 +533,8 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 **Answer: a**
 
 - **a** ✅ ROUGE measures how much a generated summary overlaps with a reference summary, making it the go-to metric for summarization quality.
-- **b** ❌ Task completion rate is a business-objective alignment metric for applications, not a text-quality metric for summaries.
-- **c** ❌ BLEU targets machine-translation quality by comparing to reference translations, not summaries.
+- **b** ❌ BLEU targets machine-translation quality by comparing to reference translations, not summaries.
+- **c** ❌ Task completion rate is a business-objective alignment metric for applications, not a text-quality metric for summaries.
 - **d** ❌ Cost per interaction measures spend per request, not summarization quality.
 
 **The concept.** Each generative metric maps to a specific task; ROUGE maps to summarization.
@@ -556,9 +561,9 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **A responsible-AI review flags that a chatbot sometimes states false information as if it were fact. Which feature of responsible AI is most directly concerned with outputs being accurate and factually grounded?** Choose one.
 
-- **a.** Robustness
+- **a.** Inclusivity
 - **b.** Fairness
-- **c.** Inclusivity
+- **c.** Robustness
 - **d.** Veracity
 
 <details>
@@ -566,9 +571,9 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **Answer: d**
 
-- **a** ❌ Robustness is about performing reliably on noisy or unexpected inputs, not about factual accuracy.
+- **a** ❌ Inclusivity is about serving a wide range of people well, not about truthfulness of outputs.
 - **b** ❌ Fairness is about equitable treatment of individuals and groups, not about whether a statement is factually true.
-- **c** ❌ Inclusivity is about serving a wide range of people well, not about truthfulness of outputs.
+- **c** ❌ Robustness is about performing reliably on noisy or unexpected inputs, not about factual accuracy.
 - **d** ✅ Veracity, or truthfulness, is the responsible-AI feature about outputs being accurate and factually grounded rather than fabricated.
 
 **The concept.** Veracity (truthfulness) is the responsible-AI feature about factual accuracy of outputs.
@@ -595,32 +600,32 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **In AWS responsible-AI terminology, what is the difference between bias and fairness?** Choose one.
 
-- **a.** Bias and fairness are two names for the same measurement.
-- **b.** Bias is the goal to aim for and fairness is the error to remove.
-- **c.** Bias is a systematic error that unfairly favors or disfavors certain groups, and fairness is the goal of treating groups equitably.
-- **d.** Bias applies only to data and fairness applies only to hardware.
+- **a.** Bias is a systematic error of stating false facts; fairness is keeping outputs grounded in sources.
+- **b.** Bias is a systematic error shared equally by the groups; fairness is equal accuracy on the training records.
+- **c.** Bias is a systematic error that skews results for some groups; fairness is equitable treatment of groups.
+- **d.** Bias is a systematic error on noisy or adversarial inputs; fairness is steady output under those inputs.
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: c**
 
-- **a** ❌ They are distinct: one names a problem and the other names the outcome you want.
-- **b** ❌ This reverses the two: bias is the flaw, not the goal, and fairness is the goal, not an error.
-- **c** ✅ Bias is the flaw and fairness is the result you reach by removing that flaw.
-- **d** ❌ Neither is limited this way; both describe model behavior toward people and outcomes.
+- **a** ❌ Stating falsehoods as fact is a veracity (truthfulness) failure, and grounding outputs is about veracity, not fairness.
+- **b** ❌ An error shared equally by the groups is not what bias means here; bias skews results for some groups, and fairness means equitable treatment of people, not equal accuracy on the training records.
+- **c** ✅ Bias is the flaw (a systematic error that unfairly favors or disfavors certain groups) and fairness is the goal of treating individuals and groups equitably.
+- **d** ❌ Reliability under noisy or adversarial input describes robustness, not bias or fairness.
 
-**The concept.** Bias is the systematic error; fairness is the equitable outcome you reach by removing it.
+**The concept.** Bias is the flaw; fairness is the goal reached by removing it.
 
-**Why this is correct.** AWS frames bias as a systematic error that skews results for or against groups, usually from skewed data, while fairness is the goal of equitable treatment. The other options reverse the pair, equate them, or invent scope limits that do not exist.
+**Why this is correct.** AWS describes bias as a systematic error that makes a model favor or disfavor certain groups, usually learned from skewed data, and fairness as equitable treatment of individuals and groups. An error shared equally by the groups is not group bias, and accuracy on the training records says nothing about equitable treatment. The other two definitions describe robustness and veracity, which are separate responsible-AI features.
 
 **How to reason it out**
 
-1. Define bias: a systematic, unfair error favoring or disfavoring groups.
-2. Define fairness: the goal of treating individuals and groups equitably.
-3. Relate them: remove bias to achieve fairness.
+1. Recall which term names a problem and which names an outcome you want.
+2. Bias is an error that skews results for some groups, not all equally; fairness is equitable treatment.
+3. Reject definitions that actually describe robustness (noisy inputs) or veracity (false statements).
 
-> **Exam tip:** Bias is the flaw; fairness is the goal reached by removing it.
+> **Exam tip:** Bias is the flaw, fairness is the goal.
 
 </details>
 
@@ -632,34 +637,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Guidelines for Responsible AI*
 
-**In responsible AI, what does transparency refer to?** Choose one.
+**In responsible AI, which description matches what it means for a model to be transparent?** Choose one.
 
-- **a.** The cost of running the model in production
-- **b.** Understanding how a model works and was built, including its data, design, performance, and limitations
-- **c.** The speed at which a model returns a result
-- **d.** Understanding why a model produced one specific prediction
+- **a.** People can see that the model returns consistent answers when its inputs are slightly altered
+- **b.** People can see how the model was built, what data trained it and where it falls short
+- **c.** People can see that the model gives similar outcomes to applicants from different groups
+- **d.** People can see which input values drove one particular prediction the model returned
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ Operating cost is unrelated to how understandable the model is.
-- **b** ✅ Transparency is about the model as a whole: how it works, how it was built, and where its limits are.
-- **c** ❌ Latency is a performance measure, not transparency.
-- **d** ❌ That describes explainability, which focuses on a single output, not the model overall.
+- **a** ❌ Consistent behaviour under small input changes is robustness, a separate responsible-AI property.
+- **b** ✅ Transparency is about the model as a whole: its design, its training data, how well it performs and its known limitations.
+- **c** ❌ Similar outcomes across demographic groups describes fairness, not transparency.
+- **d** ❌ That is explainability, which is about a single output rather than the model as a whole.
 
 **The concept.** Transparency is understanding how a model as a whole works and was built.
 
-**Why this is correct.** Transparency covers the model's data, design, performance, and limitations, which matches option A. Understanding a single prediction is explainability, and speed and cost are unrelated operational metrics.
+**Why this is correct.** A transparent model is one whose design, training data, performance and limitations are documented and open to inspection. Seeing which inputs drove one prediction is explainability, a per-output view; consistency under altered inputs is robustness; and similar outcomes across groups is fairness. All four are responsible-AI properties, which is why they are easy to confuse.
 
 **How to reason it out**
 
-1. Recall that transparency is about the whole model.
-2. It covers how the model works and was built.
-3. Select the option describing data, design, performance, and limitations.
+1. Ask whether the description is about the whole model or about one output.
+2. Whole-model understanding of design, data and limits is transparency.
+3. Separate it from explainability (one output), robustness (stability) and fairness (group outcomes).
 
-> **Exam tip:** Transparency = understanding how a model works and was built overall.
+> **Exam tip:** Transparency = how the whole model was built and where it falls short.
 
 </details>
 
@@ -671,34 +676,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Security, Compliance, and Governance for AI Solutions*
 
-**Under the AWS shared responsibility model, which of the following is the customer responsible for when running a generative AI application on a managed AWS service?** Choose one.
+**A retailer builds a customer-service chatbot on Amazon Bedrock. Under the AWS shared responsibility model, which task stays with the retailer rather than AWS?** Choose one.
 
-- **a.** Securing the data, access controls, and configuration of the workload
-- **b.** Maintaining the physical security of the AWS data centers
-- **c.** Managing the managed service's underlying operating system and hypervisor
-- **d.** Patching the physical servers that host the foundation model
+- **a.** Classifying and protecting the customer data in prompts
+- **b.** Patching the hosts that serve the foundation model
+- **c.** Updating the operating system beneath the Bedrock service
+- **d.** Physically securing the data centers that run Bedrock
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: a**
 
-- **a** ✅ The customer always owns security in the cloud: their data, who can access it, and how services are configured.
-- **b** ❌ Physical data center security is AWS's responsibility for security of the cloud.
-- **c** ❌ For managed services AWS operates the underlying compute layers, including the operating system and hypervisor.
-- **d** ❌ AWS secures the underlying infrastructure and hardware, not the customer.
+- **a** ✅ Correct. What data the retailer sends to the model, and how it is classified and protected, is customer data: security in the cloud.
+- **b** ❌ Hosts that run Bedrock models are AWS infrastructure; AWS patches them as part of security of the cloud.
+- **c** ❌ Bedrock is a managed service; AWS operates and updates the operating system and everything beneath it.
+- **d** ❌ Physical data center security is always AWS's responsibility.
 
-**The concept.** The shared responsibility model splits security into AWS's part (security of the cloud) and the customer's part (security in the cloud).
+**The concept.** The shared responsibility model splits security into AWS's part (security of the cloud) and the customer's part (security in the cloud); using a managed AI service does not move the customer's data off the customer's side.
 
-**Why this is correct.** The customer secures their data, access, and configuration. Patching hardware, physical data center security, and the managed operating system all fall to AWS as security of the cloud, so those options are wrong.
+**Why this is correct.** The retailer always owns its data: what goes into prompts, how sensitive it is and how it is protected. Patching model hosts, the service's operating system and physical data center security are all AWS's job for a managed service like Amazon Bedrock. The more managed the service, the more layers AWS runs, but data, access and configuration stay with the customer.
 
 **How to reason it out**
 
-1. Recall the split: AWS secures the cloud, you secure in the cloud.
-2. Place each option on the correct side of the line.
-3. Data, access, and configuration are the customer's half.
+1. Place each task on one side: infrastructure and service operation, or customer data and configuration.
+2. Hosts, operating systems and buildings belong to AWS for a managed service.
+3. The data the customer puts into prompts belongs to the customer.
 
-> **Exam tip:** For AI workloads, you secure your data, access, and configuration while AWS secures the infrastructure.
+> **Exam tip:** Managed AI service: AWS runs the infrastructure; you own your data, access and configuration.
 
 </details>
 
@@ -710,34 +715,34 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Security, Compliance, and Governance for AI Solutions*
 
-**Before fine-tuning a model, a team wants to scan its Amazon S3 training data to find personally identifiable information (PII) that should be removed. Which AWS service is designed for this?** Choose one.
+**Before fine-tuning a model, a team must find out which objects in its Amazon S3 training buckets contain names, payment card numbers, or health identifiers so they can be removed. Which AWS service automates this discovery?** Choose one.
 
-- **a.** Amazon Inspector
+- **a.** Amazon GuardDuty
 - **b.** Amazon Macie
-- **c.** AWS Key Management Service (KMS)
-- **d.** AWS PrivateLink
+- **c.** Amazon Inspector
+- **d.** AWS Config
 
 <details>
 <summary>Show answer and explanation</summary>
 
 **Answer: b**
 
-- **a** ❌ Inspector scans workloads for software vulnerabilities, not for sensitive data in storage.
-- **b** ✅ Macie uses machine learning to discover and protect sensitive data such as PII stored in Amazon S3.
-- **c** ❌ KMS manages encryption keys; it does not locate PII within a dataset.
-- **d** ❌ PrivateLink provides private network connectivity, not sensitive-data discovery.
+- **a** ❌ GuardDuty detects threats (suspicious activity, malware) from logs and events; it does not classify the personal data inside objects.
+- **b** ✅ Correct. Macie uses machine learning and pattern matching to discover sensitive data such as PII in Amazon S3 and reports where it is.
+- **c** ❌ Inspector scans workloads such as EC2 instances, container images and Lambda functions for software vulnerabilities, not S3 objects for personal data.
+- **d** ❌ Config records and evaluates resource configuration, such as whether a bucket is encrypted, not the contents of the objects.
 
-**The concept.** Amazon Macie discovers and protects sensitive data, such as PII, in Amazon S3.
+**The concept.** Amazon Macie discovers and reports sensitive data, such as personally identifiable information, stored in Amazon S3.
 
-**Why this is correct.** Finding PII in training data is Macie's core purpose. Inspector finds vulnerabilities, KMS handles keys, and PrivateLink handles private connectivity, so none of them locate sensitive data.
+**Why this is correct.** The need is to look inside S3 objects and find personal data before it is baked into a model. That is Macie's job. Inspector looks for software vulnerabilities, GuardDuty looks for threats in account activity, and Config looks at resource settings; none of them classifies the data inside objects.
 
 **How to reason it out**
 
-1. Identify the goal: find PII inside S3 training data.
-2. Match the goal to the sensitive-data discovery service.
-3. That service is Amazon Macie.
+1. Identify the target: the contents of S3 objects.
+2. Identify the finding: sensitive personal data.
+3. Match 'find PII in S3' to Amazon Macie and rule out the vulnerability, threat and configuration services.
 
-> **Exam tip:** The trigger phrase find PII or sensitive data in training data points to Amazon Macie.
+> **Exam tip:** Find PII inside S3 data: Amazon Macie.
 
 </details>
 
@@ -749,11 +754,11 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 *Security, Compliance, and Governance for AI Solutions*
 
-**A governance team wants to track how AWS resources are configured over time and be alerted when a resource drifts out of compliance with their rules. Which AWS service is designed for this?** Choose one.
+**A governance team must see the full history of settings on the Amazon S3 buckets that hold model training data, and be notified when any bucket stops meeting the team's encryption rule. Which AWS service should the team use?** Choose one.
 
-- **a.** AWS CloudTrail
+- **a.** AWS Trusted Advisor
 - **b.** AWS Config
-- **c.** AWS Artifact
+- **c.** AWS CloudTrail
 - **d.** Amazon Inspector
 
 <details>
@@ -761,22 +766,22 @@ For many more, with the same explanation on every option, use the [AIF-C01 pract
 
 **Answer: b**
 
-- **a** ❌ CloudTrail records API actions taken, not the ongoing configuration state of resources.
-- **b** ✅ AWS Config records resource configuration over time and evaluates resources against rules to flag non-compliance.
-- **c** ❌ Artifact is a portal to download AWS's compliance reports, not a configuration tracker.
-- **d** ❌ Inspector scans workloads for software vulnerabilities, not configuration compliance.
+- **a** ❌ Trusted Advisor runs AWS's own fixed best-practice checks; it does not keep a settings history or evaluate your custom rules.
+- **b** ✅ AWS Config records each resource's configuration over time and evaluates it against rules, flagging a bucket as noncompliant when it drifts.
+- **c** ❌ CloudTrail records the API calls that were made, not a running history of each bucket's settings evaluated against a rule.
+- **d** ❌ Inspector scans compute and container images for software vulnerabilities; it does not track bucket settings against your rules.
 
-**The concept.** AWS Config tracks resource configuration and compliance state over time.
+**The concept.** AWS Config tracks resource configuration over time and evaluates it against rules.
 
-**Why this is correct.** Tracking configuration and flagging drift is Config's purpose. CloudTrail records actions, Inspector finds vulnerabilities, and Artifact provides AWS's reports, so none track configuration state.
+**Why this is correct.** Keeping a history of resource settings and flagging drift from a rule is what AWS Config does. CloudTrail is tempting because it also records changes, but it records the API calls, not the evaluated state; Trusted Advisor checks AWS-defined best practices rather than your own rules; Inspector looks for vulnerabilities.
 
 **How to reason it out**
 
-1. Identify the goal: track configuration and compliance over time.
-2. Match it to the service that records resource state.
-3. That service is AWS Config.
+1. Identify the need: a settings history plus evaluation against the team's own rule.
+2. Separate state (configuration) from actions (API calls) and from vulnerabilities.
+3. The service that records configuration and evaluates rules is AWS Config.
 
-> **Exam tip:** Track resource configuration and compliance over time with AWS Config.
+> **Exam tip:** Configuration history + compliance rules = AWS Config.
 
 </details>
 

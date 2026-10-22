@@ -4,26 +4,26 @@ The heaviest-weighted domain. It covers the design choices behind an FM applicat
 
 ## 3.1 Describe design considerations for applications that use foundation models (FMs)
 
-| Selection criterion | What to check | Wins when the scenario says |
-|---|---|---|
-| Cost | Price per token; bigger models cost more | "tight budget", "high volume" |
-| Modality | Text, image, audio, or multi-modal | "analyze images and text" |
-| Latency | Response speed | "real-time chat" |
-| Multi-lingual | Supported languages | "users in several languages" |
-| Model size and complexity | Capability vs speed and price | "simple task", "keep it cheap" |
-| Customization | How far it can be adapted (e.g. fine-tuning) | "adapt to our domain" |
-| Input/output length | Max tokens in and out | "long documents", "long answers" |
-| Prompt caching | Reusing repeated prompt content | "same long prefix on every call" |
+| Selection criterion       | What to check                                | Wins when the scenario says      |
+| ------------------------- | -------------------------------------------- | -------------------------------- |
+| Cost                      | Price per token; bigger models cost more     | "tight budget", "high volume"    |
+| Modality                  | Text, image, audio, or multi-modal           | "analyze images and text"        |
+| Latency                   | Response speed                               | "real-time chat"                 |
+| Multi-lingual             | Supported languages                          | "users in several languages"     |
+| Model size and complexity | Capability vs speed and price                | "simple task", "keep it cheap"   |
+| Customization             | How far it can be adapted (e.g. fine-tuning) | "adapt to our domain"            |
+| Input/output length       | Max tokens in and out                        | "long documents", "long answers" |
+| Prompt caching            | Reusing repeated prompt content              | "same long prefix on every call" |
 
 - **Inference parameters** change each response, never the model itself:
 
-| Parameter | Effect |
-|---|---|
-| Temperature | Lower = focused, consistent, factual. Higher = varied, creative. |
-| Top-p | Samples only from the smallest set of tokens whose combined probability reaches p. Lower = safer wording. |
-| Top-k | Samples only from the k most likely next tokens. Smaller = narrower choice. |
-| Max tokens / output length | Caps answer length (and cost). Too low truncates answers. |
-| Input length | Bounded by the context window. |
+| Parameter                  | Effect                                                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Temperature                | Lower = focused, consistent, factual. Higher = varied, creative.                                          |
+| Top-p                      | Samples only from the smallest set of tokens whose combined probability reaches p. Lower = safer wording. |
+| Top-k                      | Samples only from the k most likely next tokens. Smaller = narrower choice.                               |
+| Max tokens / output length | Caps answer length (and cost). Too low truncates answers.                                                 |
+| Input length               | Bounded by the context window.                                                                            |
 
 - **Temperature cues:** "deterministic", "repeatable", "factual extraction" → lower it. "Brainstorm", "creative copy" → raise it.
 - **Retrieval Augmented Generation (RAG):** at query time, search a knowledge source for relevant passages, insert them into the prompt, and have the model answer from them.
@@ -37,13 +37,13 @@ The heaviest-weighted domain. It covers the design choices behind an FM applicat
   - Amazon Neptune (graph database with vector search)
   - Amazon RDS for PostgreSQL (pgvector extension)
 
-| Customization approach | What changes | Cost and effort |
-|---|---|---|
-| Prompt engineering / in-context learning | Only the prompt | Lowest |
-| RAG | Knowledge added at request time | Low to moderate |
-| Fine-tuning | Model weights, using your labeled examples | Higher |
-| Continuous pre-training | Model weights, using lots of unlabeled domain data | Very high |
-| Pre-training from scratch | A brand-new model | Highest |
+| Customization approach                   | What changes                                       | Cost and effort |
+| ---------------------------------------- | -------------------------------------------------- | --------------- |
+| Prompt engineering / in-context learning | Only the prompt                                    | Lowest          |
+| RAG                                      | Knowledge added at request time                    | Low to moderate |
+| Fine-tuning                              | Model weights, using your labeled examples         | Higher          |
+| Continuous pre-training                  | Model weights, using lots of unlabeled domain data | Very high       |
+| Pre-training from scratch                | A brand-new model                                  | Highest         |
 
 - **Model distillation:** train a smaller, faster, cheaper model to mimic a larger one. Cue: "reduce ongoing inference cost".
 - **Rule:** start with the cheapest option that meets the need. Building a new model from scratch is rarely the right answer for a business app.
@@ -61,24 +61,24 @@ The heaviest-weighted domain. It covers the design choices behind an FM applicat
   - Negative prompt: what to avoid ("don't mention competitors").
 - **Diagnose a weak prompt:** off-topic answer → add context; wrong format → add an example; unwanted content → add a negative prompt.
 
-| Technique | Examples in the prompt | Use when |
-|---|---|---|
-| Zero-shot | None | Simple tasks the model already understands |
-| Single-shot (one-shot) | One | One sample is enough to show the format |
-| Few-shot | Several (typically 2 to 5) | The pattern or labeling scheme isn't obvious; costs more tokens |
-| Chain-of-thought | None or a few | Multi-step reasoning; ask it to work step by step (more output tokens, better accuracy) |
-| Prompt template | Reusable structure with placeholders | Many consistent requests across an app or team |
+| Technique              | Examples in the prompt               | Use when                                                                                |
+| ---------------------- | ------------------------------------ | --------------------------------------------------------------------------------------- |
+| Zero-shot              | None                                 | Simple tasks the model already understands                                              |
+| Single-shot (one-shot) | One                                  | One sample is enough to show the format                                                 |
+| Few-shot               | Several (typically 2 to 5)           | The pattern or labeling scheme isn't obvious; costs more tokens                         |
+| Chain-of-thought       | None or a few                        | Multi-step reasoning; ask it to work step by step (more output tokens, better accuracy) |
+| Prompt template        | Reusable structure with placeholders | Many consistent requests across an app or team                                          |
 
 - **Benefits:** better response quality, cheap and fast experimentation, discovery of what the model can do, and instruction-level guardrails (e.g. refuse off-topic requests).
 - **Best practices:** be specific (format, length, tone, audience), put a clear instruction up front, stay concise, give context and examples, iterate on wording.
 
-| Risk | What the attacker or failure does |
-|---|---|
+| Risk             | What the attacker or failure does                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | Prompt injection | Hides instructions in input (a document, message, web page) so the model ignores its original instructions |
-| Jailbreaking | Crafts input to get around safety rules and produce restricted content |
-| Hijacking | Overrides intended instructions to redirect the model to the attacker's goal |
-| Poisoning | Corrupts the examples, context, or data the model relies on |
-| Exposure | Leaks a system prompt, private data, or confidential context |
+| Jailbreaking     | Crafts input to get around safety rules and produce restricted content                                     |
+| Hijacking        | Overrides intended instructions to redirect the model to the attacker's goal                               |
+| Poisoning        | Corrupts the examples, context, or data the model relies on                                                |
+| Exposure         | Leaks a system prompt, private data, or confidential context                                               |
 
 - **Root cause:** a model cannot reliably tell trusted instructions apart from untrusted input, so anything in the prompt may be followed.
 - **Amazon Bedrock Prompt Management:** create, store, version, compare, reuse, and roll back prompts centrally. Cue: "version prompts", "roll back a prompt change", "reuse approved prompts across teams".
@@ -87,12 +87,12 @@ The heaviest-weighted domain. It covers the design choices behind an FM applicat
 
 ## 3.3 Describe the training and fine-tuning process for FMs
 
-| Element | Data | Purpose | Relative cost |
-|---|---|---|---|
-| Pre-training | Massive, unlabeled | Build general knowledge from nothing | Highest |
-| Continuous pre-training | More unlabeled domain data | Deepen subject knowledge of an existing model | High |
-| Fine-tuning | Smaller, labeled input/output pairs | Change behavior for a task or style | Moderate |
-| Distillation | Outputs of a large "teacher" model | Produce a small "student" that is cheaper and faster | Lower to run |
+| Element                 | Data                                | Purpose                                              | Relative cost |
+| ----------------------- | ----------------------------------- | ---------------------------------------------------- | ------------- |
+| Pre-training            | Massive, unlabeled                  | Build general knowledge from nothing                 | Highest       |
+| Continuous pre-training | More unlabeled domain data          | Deepen subject knowledge of an existing model        | High          |
+| Fine-tuning             | Smaller, labeled input/output pairs | Change behavior for a task or style                  | Moderate      |
+| Distillation            | Outputs of a large "teacher" model  | Produce a small "student" that is cheaper and faster | Lower to run  |
 
 - **Pre-training** is done by model providers; you consume the result. **Continuous pre-training** fits when you have plenty of domain text (medical, legal) but no labeled task examples yet.
 - **Fine-tuning** updates weights, so behavior changes on every request. Good for brand tone, fixed output formats, your own ticket categories. Costs: labeled data, and retraining when the task or data changes.
@@ -109,10 +109,10 @@ The heaviest-weighted domain. It covers the design choices behind an FM applicat
   - Representativeness: covers the real range of users and inputs. Skewed data produces a biased model.
 - **RLHF (reinforcement learning from human feedback):** people rank several outputs for the same prompt, the rankings train a reward model, and the FM is tuned to score higher against it. Result: more helpful, safer, better at following instructions. Cue: "humans rank responses".
 
-| | Fine-tuning | RAG | Prompt engineering |
-|---|---|---|---|
-| Changes the model? | Yes (weights) | No | No |
-| Best for | Consistent style, format, task behavior | Current or private knowledge that changes often | Quick, cheap guidance and formatting |
+|                    | Fine-tuning                             | RAG                                             | Prompt engineering                   |
+| ------------------ | --------------------------------------- | ----------------------------------------------- | ------------------------------------ |
+| Changes the model? | Yes (weights)                           | No                                              | No                                   |
+| Best for           | Consistent style, format, task behavior | Current or private knowledge that changes often | Quick, cheap guidance and formatting |
 
 - **Trap:** frequently changing documents point to RAG, not fine-tuning. Real apps often combine all three.
 
@@ -125,11 +125,11 @@ The heaviest-weighted domain. It covers the design choices behind an FM applicat
   - Benchmark datasets: standardized test sets with expected answers; fair, repeatable, cheap to rerun. Limitation: a good benchmark score may not carry over to your own data.
   - Amazon Bedrock Model Evaluation: managed service offering automatic evaluation (built-in metrics on tasks such as summarization, Q&A, classification, using curated or your own datasets) and human evaluation (your reviewers or an AWS-managed team). Cue: "compare FMs on AWS without building a pipeline".
 
-| Metric | Measures | Use for |
-|---|---|---|
-| ROUGE | Overlap with a reference summary | Summarization |
-| BLEU | Closeness to reference translations | Machine translation |
-| BERTScore | Semantic similarity via embeddings, not just shared words | Paraphrases, meaning-preserving output |
+| Metric         | Measures                                                       | Use for                                       |
+| -------------- | -------------------------------------------------------------- | --------------------------------------------- |
+| ROUGE          | Overlap with a reference summary                               | Summarization                                 |
+| BLEU           | Closeness to reference translations                            | Machine translation                           |
+| BERTScore      | Semantic similarity via embeddings, not just shared words      | Paraphrases, meaning-preserving output        |
 | LLM-as-a-judge | A capable model grades another model's output against criteria | Open-ended text at scale, cheaper than people |
 
 - **Picking one:** reference text + surface overlap → ROUGE (summaries) or BLEU (translations). Meaning over wording → BERTScore. Subjective, open-ended quality → human evaluation, scaled with LLM-as-a-judge.
