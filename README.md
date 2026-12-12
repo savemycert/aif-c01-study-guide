@@ -28,7 +28,7 @@ Maintained by [SaveMyCert](https://www.savemycert.com/?utm_source=github&utm_med
 | Questions | 65 |
 | Time limit | 90 min |
 | Passing score | 700 / 1000 |
-| Format | Multiple choice & more |
+| Format | Multiple choice & response |
 | Exam fee | $100 |
 | Valid for | 3 years |
 
